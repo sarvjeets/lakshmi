@@ -9,6 +9,7 @@ and this project adheres to
 ### Fixed
 - Replace use of `click.get_binary_stream` to make lakshmi compatible
 with upcoming click 9.0.
+- Replace YFinance `fast_info` method with `info` to remove warnings.
 
 ## [v3.2.0] - 2026-11-21
 ### Added
