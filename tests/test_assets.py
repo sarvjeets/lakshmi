@@ -97,7 +97,6 @@ class AssetsTest(unittest.TestCase):
     def test_bad_ticker(self, MockTicker):
         bad_ticker = MagicMock()
         bad_ticker.info = {}
-        bad_ticker.fast_info = {}
         MockTicker.return_value = bad_ticker
 
         ticker_asset = assets.TickerAsset('bad', 10, {'All': 1.0})
@@ -113,8 +112,8 @@ class AssetsTest(unittest.TestCase):
     @patch('yfinance.Ticker')
     def test_good_ticker(self, MockTicker):
         ticker = MagicMock()
-        ticker.info = {'longName': 'Vanguard Cash Reserves Federal'}
-        ticker.fast_info = {'lastPrice': 1.0}
+        ticker.info = {'longName': 'Vanguard Cash Reserves Federal',
+                       'lastPrice': 1.0}
         MockTicker.return_value = ticker
 
         vmmxx = assets.TickerAsset('VMMXX', 100.0, {'All': 1.0})
@@ -139,8 +138,7 @@ class AssetsTest(unittest.TestCase):
     @patch('yfinance.Ticker')
     def test_missing_longname_shortname(self, MockTicker):
         ticker = MagicMock()
-        ticker.info = {'name': 'Bitcoin'}
-        ticker.fast_info = {'regularMarketPrice': 1.0}
+        ticker.info = {'name': 'Bitcoin', 'regularMarketPrice': 1.0}
         MockTicker.return_value = ticker
 
         btc = assets.TickerAsset('BTC-USD', 1.0, {'All': 1.0})
@@ -233,8 +231,7 @@ class AssetsTest(unittest.TestCase):
     def test_dict_ticker_without_expense(self, MockTicker):
         ticker = MagicMock()
         ticker.info = {'longName': 'Vanguard Cash Reserves Federal',
-                       'netExpenseRatio': 0.01}
-        ticker.fast_info = {'lastPrice': 1.0}
+                       'netExpenseRatio': 0.01, 'lastPrice': 1.0}
         MockTicker.return_value = ticker
 
         vmmxx = assets.TickerAsset('VMMXX', 100.0, {'All': 1.0})
@@ -254,8 +251,7 @@ class AssetsTest(unittest.TestCase):
     def test_dict_ticker_with_expense(self, MockTicker):
         ticker = MagicMock()
         ticker.info = {'longName': 'Vanguard Cash Reserves Federal',
-                       'netExpenseRatio': 0.01}
-        ticker.fast_info = {'lastPrice': 1.0}
+                       'netExpenseRatio': 0.01, 'lastPrice': 1.0}
         MockTicker.return_value = ticker
 
         vmmxx = assets.TickerAsset('VMMXX', 100.0, {'All': 1.0}, 0.03)
@@ -296,6 +292,7 @@ class AssetsTest(unittest.TestCase):
             'currency': 'USD', 'tradeable': False, 'category': 'Large Blend',
             'ytdReturn': 12.58111, 'beta3Year': 1.03, 'fundFamily': 'Vanguard',
             'fundInceptionDate': 868233600,
+            'last_price': 375.5400085449219,
             'legalType': 'Exchange Traded Fund',
             'threeYearAverageReturn': 0.21628611,
             'fiveYearAverageReturn': 0.1169208, 'quoteType': 'ETF',
@@ -340,20 +337,6 @@ class AssetsTest(unittest.TestCase):
             'longName': 'Vanguard Morningstar Total Stock Market ETF',
             'displayName': 'Morningstar Total Stock Mkt ETF',
             'trailingPegRatio': None}
-        ticker.fast_info = {
-            'currency': 'USD', 'dayHigh': 377.4800109863281,
-            'dayLow': 375.17498779296875, 'exchange': 'PCX',
-            'fiftyDayAverage': 378.4293994140625,
-            'lastPrice': 375.5400085449219, 'lastVolume': 2826667,
-            'marketCap': None, 'open': 376.1700134277344,
-            'previousClose': 373.49, 'quoteType': 'ETF',
-            'regularMarketPreviousClose': 374.07000732421875,
-            'shares': None, 'tenDayAverageVolume': 2825990,
-            'threeMonthAverageVolume': 3011555,
-            'timezone': 'America/New_York',
-            'twoHundredDayAverage': 357.5394985961914,
-            'yearChange': 0.1302915652718365,
-            'yearHigh': 385.1199951171875, 'yearLow': 310.3999938964844}
         MockTicker.return_value = ticker
 
         vti = assets.TickerAsset('VTI', 100.0, {'All': 1.0})
@@ -387,6 +370,7 @@ class AssetsTest(unittest.TestCase):
             'currency': 'USD', 'tradeable': False, 'category': 'Large Blend',
             'ytdReturn': 12.58111, 'beta3Year': 1.03, 'fundFamily': 'Vanguard',
             'fundInceptionDate': 868233600,
+            'lastPrice': 375.5400085449219,
             'legalType': 'Exchange Traded Fund',
             'threeYearAverageReturn': 0.21628611,
             'fiveYearAverageReturn': 0.1169208, 'quoteType': 'ETF',
@@ -431,20 +415,6 @@ class AssetsTest(unittest.TestCase):
             'longName': 'Vanguard Morningstar Total Stock Market ETF',
             'displayName': 'Morningstar Total Stock Mkt ETF',
             'trailingPegRatio': None}
-        ticker.fast_info = {
-            'currency': 'USD', 'dayHigh': 377.4800109863281,
-            'dayLow': 375.17498779296875, 'exchange': 'PCX',
-            'fiftyDayAverage': 378.4293994140625,
-            'lastPrice': 375.5400085449219, 'lastVolume': 2826667,
-            'marketCap': None, 'open': 376.1700134277344,
-            'previousClose': 373.49, 'quoteType': 'ETF',
-            'regularMarketPreviousClose': 374.07000732421875,
-            'shares': None, 'tenDayAverageVolume': 2825990,
-            'threeMonthAverageVolume': 3011555,
-            'timezone': 'America/New_York',
-            'twoHundredDayAverage': 357.5394985961914,
-            'yearChange': 0.1302915652718365,
-            'yearHigh': 385.1199951171875, 'yearLow': 310.3999938964844}
         MockTicker.return_value = ticker
 
         vti = assets.TickerAsset('VTI', 100.0, {'All': 1.0})
