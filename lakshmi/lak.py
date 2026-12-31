@@ -193,7 +193,7 @@ class Spinner:
         self._spinning = False  # Set to true once we start 'spinning'
         self._isatty = True  # Are we connected to tty?
         try:
-            self._isatty = click.get_binary_stream('stdout').isatty()
+            self._isatty = sys.stdout.isatty()
         except Exception:
             self._isatty = False
 

@@ -582,13 +582,13 @@ class TickerAsset(TradedAsset, Cacheable):
 
         Raises: NotFoundError if the ticker is not found.
         """
-        if self.yticker.fast_info is None:
+        if self.yticker.info is None:
             raise NotFoundError(
                 f'Cannot retrieve ticker ("{self._ticker}") '
                 'from Yahoo Finance')
 
-        price = self.yticker.fast_info.get('lastPrice', None) or \
-            self.yticker.fast_info.get('last_price', None)
+        price = self.yticker.info.get('lastPrice', None) or \
+            self.yticker.info.get('last_price', None)
 
         if price is None:
             raise NotFoundError(

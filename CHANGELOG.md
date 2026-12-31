@@ -7,6 +7,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [v3.2.1] - 2026-12-30
+### Fixed
+- Replace use of `click.get_binary_stream` to make lakshmi compatible
+with upcoming click 9.0.
+- Replace YFinance `fast_info` method with `info` to remove warnings.
+
 ## [v3.2.0] - 2026-11-21
 ### Added
 - Ability to optionally specify an expense ratio (in percent) for assets in the
