@@ -6,6 +6,8 @@ and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [v3.2.1] - 2026-12-30
 ### Fixed
 - Replace use of `click.get_binary_stream` to make lakshmi compatible
 with upcoming click 9.0.
